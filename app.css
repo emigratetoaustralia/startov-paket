@@ -1,0 +1,40 @@
+/* Only what this app adds to ea.css. */
+html { background: var(--bg-page); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+#main { flex: 1; width: 100%; }
+#main h1:focus { outline: none; }
+#bar { position: sticky; bottom: 0; background: var(--bg-page); }
+#bar:empty { display: none; }
+#bar .ea-bar { max-width: var(--ea-page); margin: 0 auto; }
+#back { margin-left: -12px; }
+#dates:empty { display: none; }
+.start { justify-self: start; }
+.outdent { margin-left: -12px; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.tasks { display: grid; gap: var(--space-3); }
+/* An open task grows inside its own card. */
+.ea-task { flex-wrap: wrap; }
+.ea-task__body { cursor: pointer; }
+.ea-task__more { flex: 1 0 100%; min-width: 0; padding: var(--space-2) var(--space-2) var(--space-3); }
+.ea-task [aria-expanded] .ea-icon { transition: transform 120ms var(--ea-ease); }
+.ea-task [aria-expanded="true"] .ea-icon { transform: rotate(180deg); }
+.steps { display: grid; gap: var(--space-2); margin: 0; padding-left: 22px; line-height: 1.5; }
+.steps ::marker { color: var(--accent-text); font-weight: 600; }
+.sources { display: grid; margin: 0; padding: 0; list-style: none; }
+.sources a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; }
+.sources .ea-icon { width: 16px; height: 16px; }
+.own { min-height: 88px; line-height: 1.5; resize: vertical; }
+.phase { color: inherit; text-decoration: none; align-items: center; min-height: 60px; }
+.phase:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.phase > span:first-child { display: grid; gap: 2px; }
+.phase > span:last-child { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+.terms { display: grid; gap: var(--space-2); }
+@media print {
+  .ea-header, #bar, .noprint, .ea-task__check .ea-icon { display: none !important; }
+  .ea-main { max-width: none; padding: 0; }
+  .ea-task { break-inside: avoid; border-color: #857d75; }
+  .ea-task--done .ea-task__check .ea-icon { display: block !important; color: #000; }
+  .ea-task__check input:checked { background: none; }
+  h2 { break-after: avoid; }
+}
