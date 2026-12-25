@@ -176,7 +176,8 @@ const gate = () => ({
     <div class="ea-field"><label class="ea-choice agree"><input type="checkbox" id="agree" aria-describedby="agree-error"><span class="ea-choice__text">Прочетох и приемам условията</span></label><p class="ea-field__error" id="agree-error" role="alert"></p>
       <p class="ea-note">Помощен инструмент, не имиграционен, правен, данъчен, финансов или медицински съвет.</p>
       <details class="full"><summary>Виж пълните условия</summary><div class="ea-card terms">${vault.terms.map((t) => `<p class="ea-note">${t}</p>`).join('')}</div></details></div>
-    <div class="ea-stack ea-stack--sm"><button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button>
+    <button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button>
+    <div class="ea-stack ea-stack--sm"><p class="ea-note">Нямаш код? Получаваш го с ниво Мигрант, заедно с другото приложение и подробните статии, или като купиш само това приложение в Patreon.</p>
       <a class="ea-btn ea-btn--secondary ea-btn--full" data-track="startov-get-code" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></div></form>`,
 });
 
