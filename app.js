@@ -37,6 +37,9 @@ const icon = (name, cls = '') => `<svg class="ea-icon ${cls}" viewBox="0 0 24 24
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  list: '<path d="m3 6 1.5 1.5L7 5M3 13l1.5 1.5L7 12M3 20l1.5 1.5L7 19M11 6h10M11 13h10M11 20h10"/>',
+  calendar: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
+  download: '<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
   alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   right: '<path d="m9 6 6 6-6 6"/>',
@@ -159,13 +162,21 @@ const screens = {
   }),
 };
 
+const INSIDE = [
+  ['list', 'Задачите, подредени по фази'],
+  ['calendar', 'Твоите срокове според датата на пристигане'],
+  ['ext', 'Връзки към източниците, за да провериш сам'],
+  ['download', 'Сваляне в календара и версия за печат'],
+];
 const gate = () => ({
   html: `<form class="ea-stack ea-stack--lg" id="gate" novalidate>${heading('Първите 30 дни в Пърт', 'Какво да свършиш преди полета и след кацането, в реда, в който има смисъл.')}
+    <section class="ea-card inside"><h2 class="ea-h3">Какво има вътре</h2><ul>${INSIDE.map(([i, t]) => `<li>${icon(i)}<span>${t}</span></li>`).join('')}</ul></section>
     <div class="ea-field"><label class="ea-field__label" for="code">Код за достъп</label><input class="ea-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-error"><p class="ea-field__error" id="code-error" role="alert"></p></div>
-    <div class="ea-card terms">${vault.terms.map((t) => `<p class="ea-note">${t}</p>`).join('')}</div>
-    <div class="ea-field"><label class="ea-choice"><input type="checkbox" id="agree" aria-describedby="agree-error"><span class="ea-choice__text">Прочетох и приемам условията</span></label><p class="ea-field__error" id="agree-error" role="alert"></p></div>
-    <button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button>
-    <a class="ea-btn ea-btn--quiet start outdent" href="${POST}" target="_blank" rel="noopener">Къде да намеря кода${icon('ext')}</a></form>`,
+    <div class="ea-field"><label class="ea-choice agree"><input type="checkbox" id="agree" aria-describedby="agree-error"><span class="ea-choice__text">Прочетох и приемам условията</span></label><p class="ea-field__error" id="agree-error" role="alert"></p>
+      <p class="ea-note">Помощен инструмент, не имиграционен, правен, данъчен, финансов или медицински съвет.</p>
+      <details class="full"><summary>Виж пълните условия</summary><div class="ea-card terms">${vault.terms.map((t) => `<p class="ea-note">${t}</p>`).join('')}</div></details></div>
+    <div class="ea-stack ea-stack--sm"><button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button>
+      <a class="ea-btn ea-btn--secondary ea-btn--full" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></div></form>`,
 });
 
 // ---------- Moving between screens. The address holds the screen, so the phone's Back works ----------

@@ -30,6 +30,15 @@ body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
 .phase > span:first-child { display: grid; gap: 2px; }
 .phase > span:last-child { display: flex; align-items: center; gap: var(--space-2); flex: none; }
 .terms { display: grid; gap: var(--space-2); }
+/* The locked screen: what is inside, and the terms folded under one line. */
+.inside { display: grid; gap: var(--space-3); }
+.inside ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.45; }
+.inside li { display: flex; align-items: flex-start; gap: var(--space-3); }
+.inside .ea-icon { flex: none; width: 22px; height: 22px; color: var(--accent-text); }
+.agree, .agree:hover, .agree:has(input:checked) { min-height: 48px; padding: 0; border: 0; background: none; }
+.full summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+.full summary::-webkit-details-marker { display: none; }
+.full summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media print {
   .ea-header, #bar, .noprint, .ea-task__check .ea-icon { display: none !important; }
   .ea-main { max-width: none; padding: 0; }
