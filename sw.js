@@ -1,5 +1,5 @@
 // Network first, so people online always get the latest facts. The cache is for offline use.
-const CACHE = 'startov-paket-afaf1d5384';
+const CACHE = 'startov-paket-a083794937';
 const FILES = ["./","app.css","app.js","content.json","ea.css","fonts/montserrat-cyrillic-wght-normal.woff2","fonts/montserrat-latin-wght-normal.woff2","fonts/open-sans-cyrillic-wght-normal.woff2","fonts/open-sans-latin-wght-normal.woff2","icon-192.png","icon-512.png","icon-maskable-512.png","icon.svg","index.html","manifest.json","manual.pdf","plan.js","theme.js","vault.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
